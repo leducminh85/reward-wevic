@@ -8,6 +8,7 @@ import { createAudio } from './audio.ts';
 import { createFx } from './fx.ts';
 import { createGrand } from './grand.ts';
 import { createSession, grandTiers, openPack, participants, randomInt, remaining, summary, type Session } from './logic.ts';
+import { announce } from './live.ts';
 import { bagName } from './names.ts';
 import { createReveal } from './reveal.ts';
 import { createScene } from './scene.ts';
@@ -67,7 +68,8 @@ async function pick(id: number) {
     }
   }
   const pack = session.packs.find((p) => p.id === id)!;
-  const shown = reveal.open(pack, bagName(session.packs, id), pool, replay, () => {});
+  if (!replay) announce(session, mode, id, false); // điện thoại chờ, chưa được biết số
+  const shown = reveal.open(pack, bagName(session.packs, id), pool, replay, () => announce(session, mode, id, true));
   if (!replay) scene.updatePack(pack);
   await shown;
   renderHud(session);
@@ -85,7 +87,8 @@ async function pick(id: number) {
 }
 
 function openGrand(how: 'finale' | 'early' | 'replay') {
-  return grand.open(session, how, () => {});
+  announce(session, mode, 'grand', false);
+  return grand.open(session, how, () => announce(session, mode, 'grand', true));
 }
 async function showGrand() {
   if (busy) return;
