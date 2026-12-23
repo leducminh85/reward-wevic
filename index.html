@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17040a">
+<title>Thiên Tử Ban Lộc</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='3' fill='%23c8141b' stroke='%23f0bd48' stroke-width='2'/><circle cx='16' cy='18' r='6' fill='%23f0bd48'/></svg>">
+<style>
+html{background:#6a0d13}#app,body>:not(#boot,#app){visibility:hidden}
+#boot{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:20px;color:#ffeccb;font:600 17px/1.5 system-ui,sans-serif;text-align:center;background:radial-gradient(circle at 50% 45%,#b3261c,#6a0d13 48%,#1d0408);transition:opacity .5s}
+#boot svg{width:92px;animation:boot 5s linear infinite}@keyframes boot{to{transform:rotate(1turn)}}
+.ready #boot{opacity:0;pointer-events:none}.ready #app,.ready body>:not(#boot){visibility:visible}
+</style>
+</head>
+<body>
+<div id="boot" role="status"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#f3c04a" stroke="#c98422" stroke-width="1.5"><ellipse cx="50" cy="27" rx="17" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="22" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="8" fill="#b3261c"/></svg><span id="boot-text">Đang tải…</span></div>
+<script>setTimeout(function(){if(!document.documentElement.classList.contains("ready"))document.getElementById("boot-text").textContent="Mạng chậm, hãy chờ thêm hoặc tải lại trang"},25000)</script>
+<div id="app">
+  <div id="scene" role="img" aria-label="Cây mai vàng treo các bao lì xì"></div>
+
+  <footer id="hud" hidden>
+    <button id="btn-home" class="btn icon" aria-label="Về màn hình mở đầu" title="Về màn hình mở đầu"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <h1 class="hud-title"></h1>
+    <ul id="prizes" aria-label="Lì xì còn trên cây"></ul>
+    <div id="menu">
+      <div class="menu-list">
+        <button id="random" class="btn gold"><svg viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3.2-1.6 4.2-3.500M13 9.500C14 8 15 7 17 7h3M17.5 4.500L20 7l-2.5 2.500M17.5 14.500L20 17l-2.5 2.5"/></svg><span>Hái ngẫu nhiên</span></button>
+        <button id="btn-results" class="btn"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Kết quả</span></button>
+        <button id="btn-sound" class="btn"></button>
+        <button id="btn-settings" class="btn"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Cài đặt</span></button>
+      </div>
+      <button id="menu-btn" class="btn icon" aria-label="Bảng điều khiển"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+    </div>
+  </footer>
+  <button id="btn-full" class="btn icon" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <div id="practice" hidden>Đang diễn tập, kết quả không tính</div>
+
+  <section id="reveal" hidden aria-live="polite">
+    <div id="veil"></div>
+    <div id="rays"></div>
+    <div id="env">
+      <canvas id="env-back"></canvas>
+      <div id="env-note"><span>Lì xì</span><strong id="note-amount"></strong></div>
+      <canvas id="env-body"></canvas>
+      <canvas id="env-flap"></canvas>
+    </div>
+    <div id="bag"><h2 id="bag-name"></h2></div>
+    <div id="result">
+      <h2 id="amount"></h2>
+      <div id="flowers"></div>
+    </div>
+    <button id="close" class="btn icon back" aria-label="Về cây mai" title="Về cây mai"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </section>
+
+  <section id="grand" hidden aria-live="polite">
+    <div class="g-veil"></div>
+    <div class="g-in">
+      <h2 id="g-title"></h2>
+      <ul id="g-prizes"></ul>
+      <p id="g-text"></p>
+      <div class="g-stage"><div id="g-board"></div><div id="g-last"></div></div>
+    </div>
+    <button id="g-close" class="btn icon back" aria-label="Về cây mai" title="Về cây mai"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </section>
+
+  <section id="intro">
+    <div class="intro-in">
+      <p id="intro-sub"></p>
+      <h1 id="intro-title"></h1>
+      <button id="start" class="btn gold big" disabled>Đang trồng mai…</button>
+    </div>
+  </section>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<dialog id="dlg-results" aria-labelledby="res-h">
+  <header><h2 id="res-h">Kết quả hái lộc</h2><button class="btn icon" data-close aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <p id="res-stat"></p>
+  <div class="row"><label class="search">Tìm số <input id="res-find" type="text" inputmode="numeric" autocomplete="off" placeholder="Ví dụ 88"></label><output id="res-found"></output><button id="res-csv" class="btn">Tải file Excel (CSV)</button></div>
+  <div id="res-list"></div>
+</dialog>
+
+<dialog id="dlg-settings" aria-labelledby="set-h">
+  <header><h2 id="set-h">Cài đặt</h2><button class="btn icon" data-close aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <form id="set-form" novalidate>
+    <p id="set-lock" class="notice" hidden>Đã có bao được mở nên không sửa được cơ cấu giải. Muốn sửa, hãy làm lại từ đầu ở cuối bảng này.</p>
+    <fieldset id="set-fields">
+      <div class="grid2">
+        <label>Tên chương trình <input name="title" maxlength="40"></label>
+        <label>Dòng phụ <input name="subtitle" maxlength="50"></label>
+      </div>
+      <div class="grid3">
+        <label>Từ số <input name="from" type="number" min="1"></label>
+        <label>Đến số <input name="to" type="number" min="1"></label>
+        <label>Số vắng mặt <input name="excluded" placeholder="Ví dụ 12, 45, 101"></label>
+      </div>
+      <table>
+        <thead><tr><th>Mệnh giá (nghìn đồng)</th><th>Số người nhận</th><th>Chia vào mấy bao</th><th>Lộc lớn</th><th>Thành tiền</th><th></th></tr></thead>
+        <tbody id="tiers"></tbody>
+      </table>
+      <p class="hint">Lộc lớn không treo trên cây mà dành cho các số còn lại sau cùng.</p>
+      <div class="row"><button type="button" id="tier-add" class="btn">Thêm mệnh giá</button><button type="button" id="tier-fit" class="btn">Tự khớp số người</button></div>
+    </fieldset>
+    <div id="set-sum"></div>
+    <ul id="set-msg"></ul>
+    <div class="row"><button id="set-save" class="btn gold">Lưu và treo bao mới</button></div>
+  </form>
+  <hr>
+  <label class="check"><input type="checkbox" id="set-practice"> <span><b>Chế độ diễn tập</b><br>Mở thử thoải mái, kết quả thật được giữ riêng.</span></label>
+  <div class="row danger"><button id="reset" class="btn">Làm lại từ đầu</button><button id="reset-2" class="btn red" hidden></button></div>
+</dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
