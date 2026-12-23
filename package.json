@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test src/logic.test.ts"
+    "test": "node --test src/logic.test.ts scan.test.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",
