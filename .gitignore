@@ -1,0 +1,15 @@
+node_modules
+dist
+.claude
+
+# Mật khẩu
+.env
+.env.*
+!.env.example
+
+# Sổ đã nhận của buổi lễ
+du-lieu
+
+# Nhạc có bản quyền, không đưa lên repo công khai
+nhac-goc
+public/*.mp3
